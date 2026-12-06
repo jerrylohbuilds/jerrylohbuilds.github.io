@@ -36,3 +36,15 @@
     els.forEach(function (e) { io.observe(e); });
   });
 })();
+
+/* Visitor stats: count CV downloads, film plays, email and LinkedIn clicks (GoatCounter, no cookies). */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a');
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  var h = a.getAttribute('href') || '', name = '';
+  if (/\.pdf$/i.test(h)) name = 'cv-download';
+  else if (a.classList.contains('vplay')) name = 'film: ' + (a.getAttribute('aria-label') || h).replace(/^Play:\s*/, '') + ' (' + location.pathname + ')';
+  else if (/^mailto:/i.test(h)) name = 'email-click';
+  else if (/linkedin\.com/i.test(h)) name = 'linkedin-click';
+  if (name) window.goatcounter.count({ path: name, title: name, event: true });
+});
